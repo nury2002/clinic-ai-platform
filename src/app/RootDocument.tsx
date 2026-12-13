@@ -1,3 +1,5 @@
+import { SpeedInsights } from '@vercel/speed-insights/next';
+
 import { EnvironmentNotice } from '@/components/EnvironmentNotice';
 import type { Direction, Locale } from '@/i18n/config';
 import type { Dictionary } from '@/i18n/dictionaries';
@@ -49,6 +51,7 @@ export function RootDocument({
       <body className="bg-paper text-ink font-body antialiased">
         <EnvironmentNotice notices={t.environmentNotice} />
         <ErrorsProvider messages={t.errors}>{children}</ErrorsProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
